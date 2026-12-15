@@ -1,4 +1,5 @@
 import type { GlobalRole } from './common';
+import type { WorkspaceRole } from './workspaces';
 
 export type UserStatus =
   | 'ONLINE'
@@ -16,7 +17,7 @@ export interface AuthUser {
   email: string;
   username: string;
   name: string;
-  avatarUrl?: string;
+  avatarUrl?: string | null;
   phone?: string;
   status?: UserStatus;
   timezone?: string;
@@ -30,11 +31,13 @@ export interface AuthUser {
     id: string;
     slug: string;
     name: string;
+    role: WorkspaceRole;
   } | null;
 }
 
 export interface UpdateProfilePayload {
   name?: string;
+  avatarUrl?: string;
   phone?: string;
   status?: UserStatus;
   timezone?: string;
@@ -42,6 +45,14 @@ export interface UpdateProfilePayload {
 
 export interface SetCurrentWorkspacePayload {
   workspaceId: string;
+}
+
+export interface UserPreferenceSetting {
+  messageSoundEnabled: boolean;
+}
+
+export interface UpdateUserPreferenceSettingPayload {
+  messageSoundEnabled: boolean;
 }
 
 export interface TokenPair {

@@ -13,6 +13,15 @@ export interface ChannelSummary {
   isGeneral: boolean;
   memberCount: number;
   isMember: boolean;
+  unreadCount: number;
+  lastReadAt?: string | null;
+  lastMessageAt?: string | null;
+  lastMessage?: {
+    id: string;
+    content: string;
+    senderId: string;
+    createdAt: string;
+  } | null;
   createdBy: string;
   createdAt: string;
 }
@@ -27,6 +36,18 @@ export interface ChannelMemberSummary {
   role: ChannelMemberRole;
   isArchived: boolean;
   joinedAt: string;
+}
+
+export interface ChannelCreatorSummary {
+  id: string;
+  name?: string | null;
+  username: string;
+  avatarUrl?: string | null;
+}
+
+export interface ChannelDetail extends ChannelSummary {
+  creator?: ChannelCreatorSummary | null;
+  members?: ChannelMemberSummary[];
 }
 
 export interface CreateChannelPayload {
